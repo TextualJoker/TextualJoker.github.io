@@ -54,3 +54,9 @@ SOURCE (entries, build scripts, tests, dev-log flow) is the private sibling
   `portal/update-portal-stats` still runs daily but has been a silent no-op
   since the 2026-10-30 go-live — its `<b class="stat-installs">` marker does
   not exist in `deploy_v2.py`'s SPA shell. See the decision doc.
+- **Pre-commit check:** `node tools/no-prerelease-framing/check.mjs` bans
+  pre-release/beta/alpha/experimental/"in development"/"not
+  production-ready" framing on this portal's public surfaces (read-only;
+  see its own docstring for exact scope). Modelled on NecroSpec's ADR 0015
+  as a pattern only, own tooling. Enable the hook once per checkout:
+  `git config core.hooksPath .githooks`.

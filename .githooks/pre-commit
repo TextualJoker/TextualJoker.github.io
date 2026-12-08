@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# tj-deploy's own pre-commit checks (PORTAL-PRERELEASE-FRAMING-CHECK).
+# Enable once per clone/checkout:  git config core.hooksPath .githooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+node tools/no-prerelease-framing/check.mjs
