@@ -17,11 +17,16 @@ SOURCE (entries, build scripts, tests, dev-log flow) is the private sibling
   (`b0cb6c7`). Never hand-edit `index.html` or `main.js`. Decision + evidence:
   `docs/devsite-v2-index-ownership-2026-10-30.md`.
 - ⛔ `../tj-site/scripts/build-portal.mjs` no longer lands a devlog entry here
-  — there is no `<ul class="log">` region left in `index.html` for it to write
-  into (deploy_v2.py's SPA shell), and anything it wrote would be discarded
-  by the next `deploy_v2.py` run regardless. It now validates the entry
-  (tags, length) and no-ops, by design, rather than throwing
-  (PORTAL-DEVLOG-PUBLISH-BROKEN-BY-DEVSITE-V2, 2026-10-30). How a new entry
+  — `index.html` is deploy_v2.py's SPA shell now, and anything build-portal.mjs
+  wrote there would be discarded by the next `deploy_v2.py` run regardless.
+  It now validates the entry (tags, length) and no-ops, by design, rather
+  than throwing (PORTAL-DEVLOG-PUBLISH-BROKEN-BY-DEVSITE-V2, 2026-10-30). The
+  no-op is keyed on the shell's own `<div id="root">` marker, not on
+  `<ul class="log">`'s absence — render_site.py has since started
+  server-rendering its own populated `<ul class="log">` into that same
+  shell, which an absence check would (and briefly did) mistake for a v1
+  page and silently overwrite (PORTAL-BUILDPORTAL-V2-NOOP-BROKEN, 2026-12-11).
+  How a new entry
   reaches the live v2 page is **decided, not yet wired**: NecroSpec-alpha's
   `tools/harvest/html-facts/devsite-v2/sync_logitems.py` reads tj-site's own
   `content/entries/*.md` directly — the old harvest-from-this-repo's-rendered-
