@@ -1614,6 +1614,11 @@ Owned: facebook 18 \xB7 tiktok.com 16 \xB7 threads 7 \xB7 mastodon 4 \xB7 bluesk
       .socials a span {
         color: var(--muted);
       }
+      /* LinkRow wraps each link in a <p>: without this its default 1em
+         margins spaced the rows ~51px apart (DEVSITE-PHONE-FIRST-SCREEN). */
+      .socials p {
+        margin: 0;
+      }
       .socials a:hover,
       .socials a:hover span {
         color: var(--brass);
@@ -1963,19 +1968,43 @@ Owned: facebook 18 \xB7 tiktok.com 16 \xB7 threads 7 \xB7 mastodon 4 \xB7 bluesk
         .rail {
           border-right: none;
           border-bottom: 1px solid var(--hair);
-          padding: 2rem 1.75rem 1.5rem;
+          padding: 1.25rem 1.75rem 1rem;
         }
+        /* DEVSITE-PHONE-FIRST-SCREEN: a compact header, so main's h1 and
+           intro sit on a phone's first screen, not below the fold. */
         .rail-sticky {
           position: static;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          column-gap: 0.75rem;
+        }
+        .avatar {
+          width: 2.5rem;
+          height: 2.5rem;
+          margin: 0;
+        }
+        .status,
+        .rail-h,
+        .rail-sticky > section {
+          flex-basis: 100%;
         }
         .status {
           flex-direction: row;
           flex-wrap: wrap;
-          gap: 1.5rem 2rem;
-          margin-top: 1.75rem;
+          gap: 0.75rem 1.5rem;
+          margin-top: 1rem;
+        }
+        .rail-h {
+          margin: 1rem 0 0.4rem;
+        }
+        .socials {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 0.35rem 1.1rem;
         }
         main {
-          padding: 2rem 1.75rem 3rem;
+          padding: 1.5rem 1.75rem 3rem;
         }
         .log li {
           grid-template-columns: 1fr;
