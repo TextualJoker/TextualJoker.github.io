@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # tj-deploy's own pre-commit checks (PORTAL-PRERELEASE-FRAMING-CHECK).
 # Enable once per clone/checkout:  git config core.hooksPath .githooks
+# CC-GATES-IN-GIT-HOOKS: secrets, pathspec sweep, new duplicates. One home, in
+# claude-config; a missing file refuses the commit.
+node "$HOME/agent-os/claude-config/bin/commit-gate.mjs" pre-commit "$@" || exit 1
+
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 

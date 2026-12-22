@@ -1,0 +1,3 @@
+#!/bin/sh
+# CC-GATES-IN-GIT-HOOKS: secrets in the message or identity, placeholder subject.
+node "$HOME/agent-os/claude-config/bin/commit-gate.mjs" commit-msg "$@" || exit 1
