@@ -1,0 +1,4 @@
+#!/bin/sh
+# AOS-LANDING-REPEATS-COMMIT-CHECKS: the secret and message checks again, over
+# what this push sends, for a commit made with its hooks skipped.
+node "$HOME/agent-os/claude-config/bin/commit-gate.mjs" pre-push "$@" || exit 1

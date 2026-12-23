@@ -1,0 +1,10 @@
+#!/bin/sh
+# Work on main (rule R042): a new refs/heads/* is refused by git itself.
+# The logic has one home, claude-config's bin/main-only-reference-transaction.sh;
+# every registry repo carries this same shim. Missing script = refused, never
+# skipped (AOS-COMMIT-GUARD-TEXT-PARSE-REDESIGN).
+s="$HOME/agent-os/claude-config/bin/main-only-reference-transaction.sh"
+[ -x "$s" ] && exec "$s" "$@"
+[ "${1:-}" = prepared ] || exit 0
+echo "reference-transaction: $s is missing — refusing every ref update until it is back." >&2
+exit 1
