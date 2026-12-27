@@ -34,6 +34,5 @@ Filed as a queue row rather than fixed here: retiring the cron vs. feeding the
 install count into NecroSpec's own spec (so `deploy_v2.py` bakes it in) is a
 real design choice, not this ticket's to make blind.
 
-**Not touched:** `quest.json` (root, `portal-quest.mjs`-owned) and
-`assets/quest.json` (`deploy_v2.py`-owned) now hold the same content in two
-places. Harmless today; noted so it isn't mistaken for drift later.
+**Since then:** `build-portal.mjs`, the bump job and both `quest.json` files are
+gone, and the install count is written into NecroSpec's own card records.
