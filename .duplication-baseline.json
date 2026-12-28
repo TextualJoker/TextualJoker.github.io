@@ -2,6 +2,7 @@
   "version": 1,
   "generatedAt": "2026-11-01T09:41:32.757Z",
   "shingleLines": 6,
+  "builtPattern": "^(main|assets/pages/.*)\\.js$",
   "summary": {
     "clusterCount": 34,
     "totalDuplicatedLines": 1370

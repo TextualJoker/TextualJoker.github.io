@@ -1,6 +1,7 @@
 {
  "exclude": [
-  "^main\\.js$"
+  "^main\\.js$",
+  "^assets/pages/.*\\.js$"
  ],
  "families": [],
  "accepted": []
