@@ -1,0 +1,1 @@
+import{a}from"./chunk-3ZFN43R7.js";import{b as r,c as t}from"./chunk-XPQWBY2U.js";var o=r(a()),e=r(t());function i(){return o.useEffect(()=>{window.location.replace("/ai-delivery-programme/01-the-evidence.html")},[]),(0,e.jsx)(e.Fragment,{})}export{i as AiDeliveryProgramme};
