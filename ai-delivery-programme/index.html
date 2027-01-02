@@ -7,9 +7,14 @@
     <script src="https://gc.zgo.at/count.js" async data-goatcounter="https://textualjoker.goatcounter.com/count"></script>
     <style>
 :where(.necrospec-credit) {
-  font-size: 0.875em; text-align: center; justify-content: center; padding: 1em;
+  font-size: 0.875em; text-align: center; padding: 1em;
+  justify-content: center; align-items: center;
 }
 :where(.necrospec-credit a) { color: inherit; }
+.necrospec-credit svg {
+  display: inline-block; width: 1.3em; height: 1.3em;
+  margin: 0 0.35em 0 0; vertical-align: -0.29em;
+}
 [hidden] { display: none !important; }
 :where(#root *) { min-width: 0; }
 :where(#root pre) { max-width: 100%; overflow-x: auto; }
@@ -66,7 +71,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <footer class="necrospec-credit" aria-label="Site credit">Built with NecroSpec</footer>
+    <footer class="necrospec-credit" aria-label="Site credit"><svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><defs><linearGradient id="necrospec-credit-n-old" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="440"><stop offset="0" stop-color="#0b5d78"/><stop offset="0.32" stop-color="#0b5d78"/><stop offset="0.62" stop-color="#06a5c4"/><stop offset="1" stop-color="#06a5c4"/></linearGradient><linearGradient id="necrospec-credit-n-new" gradientUnits="userSpaceOnUse" x1="0" y1="420" x2="0" y2="70"><stop offset="0" stop-color="#4c1d95"/><stop offset="0.3" stop-color="#4c1d95"/><stop offset="0.72" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient><linearGradient id="necrospec-credit-n-fold" gradientUnits="userSpaceOnUse" x1="92" y1="96" x2="420" y2="420"><stop offset="0" stop-color="#06a5c4"/><stop offset="0.5" stop-color="#4a63d8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><g transform="translate(0 0) scale(1.242718) translate(-50 -42)"><g fill="url(#necrospec-credit-n-old)"><path d="M92 96H180V420H92Z"/></g><path fill="url(#necrospec-credit-n-new)" d="M332 128L420 70V420L332 296Z"/><path fill="url(#necrospec-credit-n-fold)" d="M92 96H190L420 420H322Z"/></g></svg>Built with NecroSpec</footer>
     <script type="module" src="/main.js"></script>
   </body>
 </html>
